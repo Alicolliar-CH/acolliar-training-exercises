@@ -1,5 +1,8 @@
 package uk.gov.ch.training;
 
+import java.time.Year;
+import java.util.Scanner;
+
 public class EasterProblem {
 
     /**
@@ -18,6 +21,39 @@ public class EasterProblem {
      * month = floor ((h + q − 7m + 114) / 31)
      * day = ((h + q − 7m + 114) mod 31) + 1
      */
+    public static void main(String[] args) {
+        System.out.println("Hello.\nWelcome to the Easter Calculator Thing. It gives dates in DD/MM.");
+        Scanner in = new Scanner(System.in);
+        int curYear = Year.now().getValue();
+        while (true) {
+            System.out.println("Enter a year to receive the date of Easter");
+            try {
+                int year = Integer.parseInt(in.nextLine());
+                int[] easterDate = findEasterInYear(year);
+                String tense;
+                if (year > curYear) {
+                    tense = "will be";
+                } else {
+                    tense = "was";
+                }
+                System.out.format("Easter in %d %s on %d/%d.\n\n", year, tense, easterDate[2], easterDate[1]);
+            } catch (NumberFormatException e) {
+                System.out.println("That is not a valid integer. Please enter a valid, 4 digit, integer.");
+                continue;
+            } catch (IllegalArgumentException e) {
+                System.out.println("That year is out of range. Please enter a year between 1582 and 2999.");
+                continue;
+            }
+            System.out.println(
+                    "If you would like to enter another year, please enter \"y\", anything else will quit the program.");
+            String answer = in.nextLine();
+            if (!answer.equals("y") && !answer.equals("Y")) {
+                break;
+            }
+        }
+        in.close();
+    }
+
     public static int[] findEasterInYear(int year) {
         if (year < 1582 || year > 2999) {
             throw new IllegalArgumentException("Year out of range. Must be between 1582 and 2999");

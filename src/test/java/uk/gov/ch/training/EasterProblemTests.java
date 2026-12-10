@@ -12,7 +12,7 @@ import static uk.gov.ch.training.EasterProblem.findEasterInYear;
 
 class EasterProblemTests {
     @Test
-    public void recognisesOutOfRangeYears() {
+    public void throwsOnOutOfRangeYears() {
         int inRangeYear = 2003;
         int outOfRangeYear = 3000;
         int topBoundYear = 2999;
