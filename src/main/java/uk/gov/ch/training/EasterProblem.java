@@ -22,7 +22,7 @@ public class EasterProblem {
      * day = ((h + q − 7m + 114) mod 31) + 1
      */
     public static void main(String[] args) {
-        System.out.println("Hello.\nWelcome to the Easter Calculator Thing. It gives dates in DD/MM.");
+        System.out.println("Hello.\nWelcome to the Easter Calculator Thing.\nIt gives dates in DD/MM.");
         Scanner in = new Scanner(System.in);
         int curYear = Year.now().getValue();
         while (true) {
