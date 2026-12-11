@@ -1,6 +1,7 @@
 package uk.gov.ch.training;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -51,6 +52,11 @@ public class FractionTest {
         assertEquals("2/1", fraction.describe());
     }
 
+    @Test
+    void throwOnZeroDenominator() {
+        assertThrows(IllegalArgumentException.class, () -> new Fraction(1, 0));
+    }
+
     @ParameterizedTest
     @CsvSource({
             "1,2,2,1,2.5,5/2",
@@ -83,6 +89,7 @@ public class FractionTest {
     @CsvSource({
             "1, 2, 2, 1, 1.0, 2/2",
             "1, 4, 4, 2, 0.5, 4/8",
+            "-1,2,2,1,-1,-2/2"
     })
     void multiplyMultipliesTheFractionsTogether(Integer num1, Integer den1, Integer num2, Integer den2, Double product,
             String describedProduct) {
@@ -96,7 +103,7 @@ public class FractionTest {
     @ParameterizedTest
     @CsvSource({
             "1, 2, 2, 1, 0.25, 1/4",
-            "1, 5, 4, 10, 0.5, 10/20"
+            "1, 5, 4, 10, 0.5, 10/20",
     })
     void divideDividesTheFractions(Integer num1, Integer den1,
             Integer num2, Integer den2,
@@ -106,5 +113,21 @@ public class FractionTest {
         Fraction resultFraction = fraction.divide(subFraction);
         assertEquals(product, resultFraction.toDouble());
         assertEquals(describedProduct, resultFraction.describe());
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "2,4,1,2",
+            "1,3,1,3",
+            "4,2,2,1",
+            "25,100,1,4",
+            "-2,4,-1,2"
+    })
+    void reduceReducesTheFraction(Integer num, Integer den, Integer reducedNum, Integer reducedDen) {
+        Fraction fraction = new Fraction(num, den);
+        Fraction reducedFraction = fraction.reduce();
+        assertEquals(fraction.toDouble(), reducedFraction.toDouble());
+        assertEquals(reducedDen, reducedFraction.getDen());
+        assertEquals(reducedNum, reducedFraction.getNum());
     }
 }

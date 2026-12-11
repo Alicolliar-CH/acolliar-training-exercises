@@ -4,7 +4,6 @@ public class Fraction {
     Integer num;
     Integer den;
     Double value;
-    Integer gcd;
 
     Fraction() {
         this.num = 1;
@@ -15,13 +14,16 @@ public class Fraction {
     Fraction(Integer num) {
         this.num = num;
         this.den = 1;
-        this.value = (num.doubleValue() / den.doubleValue());
+        this.value = ((double) num / den);
     }
 
     Fraction(Integer num, Integer den) {
         this.num = num;
+        if (den == 0) {
+            throw new IllegalArgumentException("Can not use zero as denominator");
+        }
         this.den = den;
-        this.value = (num.doubleValue() / den.doubleValue());
+        this.value = ((double) num / den);
     }
 
     Double toDouble() {
@@ -52,8 +54,19 @@ public class Fraction {
 
     Fraction subtract(Fraction subtFraction) {
         Integer resultDen = subtFraction.getDen() * den;
-        Integer resultNum = (subtFraction.getDen() * num) - (subtFraction.getNum() * den);
+        Integer resultNum = (subtFraction.getDen() * num) - (den * subtFraction.getNum());
         return new Fraction(resultNum, resultDen);
+    }
+
+    Fraction reduce() {
+        Integer gcd = gcd(num, den);
+        Integer newNum = num / gcd;
+        Integer newDen = den / gcd;
+        if (num < 0) {
+            newNum *= -1;
+            newDen *= -1;
+        }
+        return new Fraction(newNum, newDen);
     }
 
     Integer getDen() {
@@ -62,5 +75,9 @@ public class Fraction {
 
     Integer getNum() {
         return num;
+    }
+
+    private static Integer gcd(int a, int b) {
+        return b == 0 ? a : gcd(b, a % b);
     }
 }
