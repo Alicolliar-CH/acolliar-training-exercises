@@ -17,13 +17,18 @@ import org.junit.jupiter.params.provider.CsvSource;
 public class SquareRootProblemTests {
 
     @Test
-    void throwIfInputIsNotAPositiveInteger() {
+    void noThrowIfInputIsAPositiveOrZeroInteger() {
         int passingNumber = 9;
-        int negativeNumber = -9;
         int zero = 0;
         assertDoesNotThrow(() -> newtonsSqrt(Integer.MAX_VALUE));
         assertDoesNotThrow(() -> newtonsSqrt(passingNumber));
         assertDoesNotThrow(() -> newtonsSqrt(zero));
+
+    }
+
+    @Test
+    void throwIfInputIsNotAPositiveInteger() {
+        int negativeNumber = -9;
         assertThrows(IllegalArgumentException.class, () -> newtonsSqrt(negativeNumber));
         assertThrows(IllegalArgumentException.class, () -> newtonsSqrt(Integer.MIN_VALUE));
     }
