@@ -35,21 +35,30 @@ public class FractionTest {
     void emptyConstructorCreatesAFractionOfOne() {
         Fraction fraction = new Fraction();
         assertEquals(1.0, fraction.toDouble());
-        assertEquals("1/1", fraction.describe());
+        assertEquals(1, fraction.getNum());
+        assertEquals(1, fraction.getDen());
     }
 
     @Test
     void numDenConstructorCreatesTheCorrectFraction() {
         Fraction fraction = new Fraction(1, 2);
         assertEquals(0.5, fraction.toDouble());
-        assertEquals("1/2", fraction.describe());
+        assertEquals(1, fraction.getNum());
+        assertEquals(2, fraction.getDen());
     }
 
     @Test
     void numConstructorCreatesAFractionOverOne() {
         Fraction fraction = new Fraction(2);
         assertEquals(2, fraction.toDouble());
-        assertEquals("2/1", fraction.describe());
+        assertEquals(2, fraction.getNum());
+        assertEquals(1, fraction.getDen());
+    }
+
+    @Test
+    void describeReturnsStringOfFraction() {
+        Fraction fraction = new Fraction();
+        assertEquals("1/1", fraction.describe());
     }
 
     @Test
